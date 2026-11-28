@@ -12,13 +12,13 @@ export default function Footer() {
   }
 
   return (
-    <footer className="border-t border-card-border bg-card text-text text-sm">
+    <footer className="border-t border-card-border bg-footer-bg text-text text-sm transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand info */}
           <div className="md:col-span-1 space-y-3">
             <div className="flex items-center space-x-2.5">
-              <div className="bg-accent text-btn-primary-text p-2 rounded-xl shadow-sm">
+              <div className="bg-btn-primary text-btn-primary-text p-2 rounded-xl shadow-sm">
                 <BookOpen className="w-5 h-5" />
               </div>
               <span className="font-extrabold text-lg text-heading">CampusBook</span>
@@ -26,8 +26,8 @@ export default function Footer() {
             <p className="text-xs text-muted leading-relaxed">
               The peer-to-peer textbook marketplace and exchange network built exclusively for university students.
             </p>
-            <div className="flex items-center gap-1.5 text-xs text-accent pt-1">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-label pt-1">
+              <ShieldCheck className="w-4 h-4 text-icon" />
               <span>Campus verified student community</span>
             </div>
           </div>

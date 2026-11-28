@@ -11,10 +11,17 @@ const config: Config = {
     extend: {
       boxShadow: {
         card: 'var(--card-shadow)',
+        'card-glow': 'var(--card-glow)',
       },
       colors: {
         'bg-from': 'var(--bg-from)',
+        'bg-mid': 'var(--bg-mid)',
         'bg-to': 'var(--bg-to)',
+        'section-alt': 'var(--section-alt)',
+        'footer-bg': 'var(--footer-bg)',
+        label: 'var(--label)',
+        icon: 'var(--icon)',
+        'icon-bg': 'var(--icon-bg)',
         card: {
           DEFAULT: 'var(--card-bg)',
           bg: 'var(--card-bg)',

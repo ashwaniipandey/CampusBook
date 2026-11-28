@@ -9,7 +9,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     return (
       <Component
         ref={ref}
-        className={`rounded-2xl border border-card-border bg-card p-5 sm:p-6 shadow-card transition-all duration-200 text-text hover:-translate-y-0.5 ${className}`}
+        className={`rounded-2xl border border-card-border bg-card p-5 sm:p-6 shadow-card transition-all duration-200 text-text hover:-translate-y-0.5 hover:shadow-card-glow dark:backdrop-blur-md ${className}`}
         {...props}
       >
         {children}

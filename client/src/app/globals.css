@@ -4,65 +4,83 @@
 
 :root {
   color-scheme: light;
-  --bg-from: #ECFDF5;
-  --bg-to: #F6FAF7;
-  --card-bg: #FFFFFF;
-  --card-border: #E3EBE5;
-  --heading: #0F1F17;
-  --text: #0F1F17;
-  --muted: #4B5F54;
+  --bg-from: #f0fdf4;
+  --bg-mid: #ffffff;
+  --bg-mid-stop: 45%;
+  --bg-to: #ecfdf5;
+  --card-bg: #ffffff;
+  --card-border: #bbf7d0;
+  --heading: #052e16;
+  --text: #052e16;
+  --muted: #3d5a4a;
+  --label: #047857;
+  --icon: #059669;
+  --icon-bg: #d1fae5;
+  --section-alt: rgba(5, 150, 105, 0.05);
+  --footer-bg: #e2f6ea;
   --btn-primary-bg: #059669;
-  --btn-primary-text: #FFFFFF;
-  --btn-secondary-bg: #D1FAE5;
-  --btn-secondary-text: #065F46;
-  --accent: #D1FAE5;
-  --accent-text: #065F46;
-  --chip-bg: #D1FAE5;
-  --destructive: #E11D48;
-  --card-shadow: 0 1px 2px rgba(16,24,20,.04), 0 8px 24px rgba(16,24,20,.06);
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #d1fae5;
+  --btn-secondary-text: #052e16;
+  --accent: #059669;
+  --accent-text: #065f46;
+  --chip-bg: #d1fae5;
+  --destructive: #e11d48;
+  --card-shadow: 0 1px 2px rgba(5, 46, 22, 0.04), 0 8px 24px rgba(5, 46, 22, 0.06);
+  --card-glow: 0 12px 30px -8px rgba(5, 150, 105, 0.22);
 
-  --popover-bg: #FFFFFF;
-  --popover-text: #0F1F17;
-  --popover-heading: #0F1F17;
-  --popover-muted: #4B5F54;
-  --popover-border: #E3EBE5;
+  --popover-bg: #ffffff;
+  --popover-text: #052e16;
+  --popover-heading: #052e16;
+  --popover-muted: #3d5a4a;
+  --popover-border: #bbf7d0;
   --popover-hover: rgba(5, 150, 105, 0.06);
 
   --scrollbar-track: rgba(0, 0, 0, 0.04);
-  --scrollbar-thumb: rgba(16, 24, 20, 0.2);
+  --scrollbar-thumb: rgba(5, 46, 22, 0.2);
 }
 
 .dark,
 html.dark {
   color-scheme: dark;
-  --bg-from: #0F1F17;
-  --bg-to: #16291D;
-  --card-bg: rgba(255, 255, 255, 0.06);
-  --card-border: rgba(255, 255, 255, 0.12);
-  --heading: #F2F6EA;
-  --text: #B8C9BA;
-  --muted: #8FA593;
-  --btn-primary-bg: #C8EBA5;
-  --btn-primary-text: #10200F;
+  --bg-from: #03110a;
+  --bg-mid: #06160e;
+  --bg-mid-stop: 50%;
+  --bg-to: #04100a;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(74, 222, 128, 0.16);
+  --heading: #ecfdf5;
+  --text: #ecfdf5;
+  --muted: #9db8a9;
+  --label: #4ade80;
+  --icon: #4ade80;
+  --icon-bg: rgba(74, 222, 128, 0.12);
+  --section-alt: rgba(74, 222, 128, 0.05);
+  --footer-bg: #020b06;
+  --btn-primary-bg: #4ade80;
+  --btn-primary-text: #052e16;
   --btn-secondary-bg: rgba(255, 255, 255, 0.08);
-  --btn-secondary-text: #F2F6EA;
-  --accent: #4ADE80;
-  --chip-bg: rgba(255, 255, 255, 0.08);
+  --btn-secondary-text: #ecfdf5;
+  --accent: #4ade80;
+  --accent-text: #4ade80;
+  --chip-bg: rgba(74, 222, 128, 0.12);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --card-glow: 0 12px 32px -8px rgba(74, 222, 128, 0.2);
 
-  --popover-bg: #12241A;
-  --popover-text: #D5E3D6;
-  --popover-heading: #F2F6EA;
-  --popover-muted: #8FA593;
-  --popover-border: rgba(255, 255, 255, 0.14);
-  --popover-hover: rgba(255, 255, 255, 0.08);
+  --popover-bg: #071b11;
+  --popover-text: #ecfdf5;
+  --popover-heading: #ecfdf5;
+  --popover-muted: #9db8a9;
+  --popover-border: rgba(74, 222, 128, 0.18);
+  --popover-hover: rgba(74, 222, 128, 0.08);
 
   --scrollbar-track: rgba(0, 0, 0, 0.2);
-  --scrollbar-thumb: rgba(184, 201, 186, 0.25);
+  --scrollbar-thumb: rgba(157, 184, 169, 0.25);
 }
 
 body {
   min-height: 100vh;
-  background-image: linear-gradient(180deg, var(--bg-from) 0%, var(--bg-to) 100%);
+  background-image: linear-gradient(180deg, var(--bg-from) 0%, var(--bg-mid) var(--bg-mid-stop), var(--bg-to) 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-size: cover;

@@ -9,7 +9,7 @@ export const Chip: React.FC<ChipProps> = ({ active, className = '', children, ..
     <span
       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all duration-150 ${
         active
-          ? 'bg-accent text-accent-text shadow-xs'
+          ? 'bg-btn-primary text-btn-primary-text shadow-xs'
           : 'bg-chip text-heading border border-card-border/60 hover:border-card-border'
       } ${className}`}
       {...props}

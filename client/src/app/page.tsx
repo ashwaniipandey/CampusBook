@@ -78,7 +78,7 @@ function SectionError({ message }: { message: string }) {
         <span className="flex items-center gap-2">
           {/* Spinner */}
           <svg
-            className="h-4 w-4 shrink-0 animate-spin text-accent"
+            className="h-4 w-4 shrink-0 animate-spin text-icon"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -89,7 +89,7 @@ function SectionError({ message }: { message: string }) {
           </svg>
           Server is starting up — content will load shortly. This can take up to 30 seconds on first visit.
         </span>
-        <a href="/" className="w-fit whitespace-nowrap font-bold text-accent underline underline-offset-2">
+        <a href="/" className="w-fit whitespace-nowrap font-bold text-label underline underline-offset-2">
           Retry
         </a>
       </div>
@@ -97,9 +97,9 @@ function SectionError({ message }: { message: string }) {
   }
 
   return (
-    <div role="status" className="flex flex-col gap-3 rounded-2xl border border-rose-400/30 bg-card px-5 py-4 text-sm text-rose-300 sm:flex-row sm:items-center sm:justify-between">
+    <div role="status" className="flex flex-col gap-3 rounded-2xl border border-rose-300 bg-card px-5 py-4 text-sm text-rose-700 dark:border-rose-400/30 dark:text-rose-300 sm:flex-row sm:items-center sm:justify-between">
       <span>{message}</span>
-      <a href="/" className="w-fit whitespace-nowrap font-bold text-rose-300 underline underline-offset-2 hover:text-heading">
+      <a href="/" className="w-fit whitespace-nowrap font-bold text-rose-700 underline underline-offset-2 hover:text-heading dark:text-rose-300">
         Try again
       </a>
     </div>
@@ -121,35 +121,35 @@ function BookCard({ book }: { book: Book }) {
     <MotionCard className="h-full">
       <Link
         href={`/books/${book._id}`}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm transition duration-200 hover:-translate-y-1 hover:border-accent"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-card transition duration-200 hover:-translate-y-1 hover:border-label hover:shadow-card-glow dark:backdrop-blur-md"
       >
-        <div className="relative aspect-[4/3] overflow-hidden bg-card/40">
+        <div className="relative aspect-[4/3] overflow-hidden bg-section-alt">
           <BookCover
             src={imageUrl}
             alt={`Cover of ${book.title}`}
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
-          <span className="absolute left-3 top-3 rounded-full border border-card-border bg-card/90 px-2.5 py-1 text-[10px] font-bold text-heading shadow-sm backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[10px] font-bold text-[#052e16] shadow-sm dark:border-emerald-400/30 dark:bg-[#06160e] dark:text-[#ecfdf5]">
             {book.condition}
           </span>
           {book.listingType === 'donate' && (
-            <span className="absolute right-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-bold text-btn-primary-text shadow">
+            <span className="absolute right-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white shadow dark:bg-emerald-400 dark:text-[#052e16]">
               Free
             </span>
           )}
           {book.listingType === 'exchange' && (
-            <span className="absolute right-3 top-3 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-btn-primary-text shadow">
+            <span className="absolute right-3 top-3 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white shadow dark:bg-amber-400 dark:text-[#052e16]">
               Exchange
             </span>
           )}
           {discount > 0 && book.listingType === 'sell' && (
-            <span className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold text-btn-primary-text shadow">
+            <span className="absolute right-3 top-3 rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white shadow dark:bg-emerald-400 dark:text-[#052e16]">
               {discount}% off
             </span>
           )}
         </div>
         <div className="flex flex-1 flex-col p-4">
-          {categoryName && <p className="text-[11px] font-bold uppercase tracking-wide text-accent">{categoryName}</p>}
+          {categoryName && <p className="text-[11px] font-bold uppercase tracking-wide text-label">{categoryName}</p>}
           <h3 className="mt-1 line-clamp-2 min-h-10 text-sm font-bold text-heading">{book.title}</h3>
           <p className="mt-1 line-clamp-1 text-xs text-muted">{book.author}</p>
           <div className="mt-auto flex items-end justify-between gap-2 pt-4">
@@ -391,10 +391,9 @@ export default function HomePage() {
       )}
       {/* HERO SECTION */}
       <MotionSection className="relative isolate overflow-hidden text-heading">
-        {/* Ambient blurred glow blobs */}
-        <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-accent/15 blur-[120px]" />
-        <div className="pointer-events-none absolute right-0 top-1/4 h-[32rem] w-[32rem] rounded-full bg-accent/10 blur-[140px]" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-accent/10 blur-[130px]" />
+        {/* Two blurred green/teal radial glows behind the hero */}
+        <div className="pointer-events-none absolute -left-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-emerald-400/25 blur-[120px] dark:bg-emerald-500/15" />
+        <div className="pointer-events-none absolute -right-24 top-12 h-[30rem] w-[30rem] rounded-full bg-teal-400/20 blur-[130px] dark:bg-teal-500/15" />
 
         {/* Subtle decorative grid overlay */}
         <div
@@ -411,8 +410,8 @@ export default function HomePage() {
             {/* Left Column: Headline, Subtext, Search, CTAs */}
             <div className="lg:col-span-6 xl:col-span-6">
               {/* Pill Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-inner dark:border-card-border dark:bg-card/60 dark:text-heading backdrop-blur-md">
-                <GraduationCap className="h-4 w-4 text-emerald-700 dark:text-accent" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-chip px-3.5 py-1.5 text-xs font-semibold text-[#052e16] shadow-inner dark:border-emerald-400/30 dark:bg-emerald-950/60 dark:text-[#4ade80] backdrop-blur-md">
+                <GraduationCap className="h-4 w-4 text-icon" />
                 <span>Student-to-Student Book Marketplace</span>
               </div>
 
@@ -450,7 +449,7 @@ export default function HomePage() {
               {/* Search Bar Pill Form */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="mt-8 rounded-3xl border border-card-border bg-card/60 p-2 shadow-2xl backdrop-blur-xl sm:rounded-full sm:p-2 sm:pl-3"
+                className="mt-8 rounded-3xl border border-card-border bg-card p-2 shadow-card transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/30 dark:bg-card/60 dark:backdrop-blur-xl dark:focus-within:border-emerald-400/50 dark:focus-within:ring-emerald-400/25 sm:rounded-full sm:p-2 sm:pl-3"
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                   {/* Autocomplete Input */}
@@ -460,7 +459,7 @@ export default function HomePage() {
                       onChange={setSearchQuery}
                       onSearch={goToExplore}
                       placeholder="Search books (e.g. DBMS, OS, DSA...)"
-                      inputClassName="w-full bg-transparent border-0 text-sm text-heading placeholder:text-muted focus:ring-0 focus:outline-none py-3 pl-2"
+                      inputClassName="w-full bg-transparent border-0 text-sm text-heading placeholder:text-muted focus:ring-0 focus:outline-none py-3 pl-10"
                     />
                   </div>
 
@@ -469,12 +468,12 @@ export default function HomePage() {
 
                   {/* University Campus Select */}
                   <div className="relative min-w-[170px] sm:max-w-[210px]">
-                    <GraduationCap className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-accent" />
+                    <GraduationCap className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-icon" />
                     <select
                       value={selectedUniversity}
                       onChange={(event) => setSelectedUniversity(event.target.value)}
                       aria-label="All Colleges"
-                      className="w-full appearance-none truncate rounded-full border-0 bg-transparent py-2.5 pl-9 pr-8 text-xs font-semibold text-heading focus:outline-none focus:ring-1 focus:ring-accent"
+                      className="w-full appearance-none truncate rounded-full border-0 bg-transparent py-2.5 pl-9 pr-8 text-xs font-semibold text-heading focus:outline-none focus:ring-2 focus:ring-emerald-500/40 dark:focus:ring-emerald-400/30"
                     >
                       <option value="" className="bg-card text-heading">
                         All Colleges
@@ -551,12 +550,12 @@ export default function HomePage() {
               {/* Floating Polaroid Cards (overlapping left edge) */}
               {/* Card 1: Campus Library (Top, rotated -6deg) */}
               <motion.div
-                className="absolute -top-6 -left-4 sm:-top-8 sm:-left-8 z-20 w-36 sm:w-44 rounded-2xl border-2 border-card-border bg-card p-2 shadow-2xl backdrop-blur-md"
+                className="absolute -top-6 -left-4 sm:-top-8 sm:-left-8 z-20 w-36 sm:w-44 rounded-2xl border-2 border-white bg-white p-2 shadow-2xl dark:border-white/80 dark:bg-[#071b11]"
                 style={{ rotate: -6 }}
                 animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-card/40">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-section-alt">
                   <Image
                     src="/images/library.jpg"
                     alt="Campus Library stacks"
@@ -565,20 +564,20 @@ export default function HomePage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2 flex items-center justify-center gap-1 rounded-md bg-chip px-2 py-1 text-[11px] font-bold text-heading">
-                  <Library className="h-3 w-3 text-accent" />
+                <div className="mt-2 flex items-center justify-center gap-1 rounded-md border border-emerald-100 bg-white px-2 py-1 text-[11px] font-bold text-[#052e16] shadow-sm dark:border-emerald-400/20 dark:bg-[#06160e] dark:text-white">
+                  <Library className="h-3 w-3 shrink-0 text-icon" />
                   <span>Campus Library</span>
                 </div>
               </motion.div>
 
               {/* Card 2: Course Books (Middle, rotated +4deg) */}
               <motion.div
-                className="absolute top-1/3 -left-6 sm:-left-12 z-20 w-38 sm:w-48 rounded-2xl border-2 border-card-border bg-card p-2 shadow-2xl backdrop-blur-md"
+                className="absolute top-1/3 -left-6 sm:-left-12 z-20 w-38 sm:w-48 rounded-2xl border-2 border-white bg-white p-2 shadow-2xl dark:border-white/80 dark:bg-[#071b11]"
                 style={{ rotate: 4 }}
                 animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-card/40">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-section-alt">
                   <Image
                     src="/images/books.jpg"
                     alt="Stacked engineering course books"
@@ -587,20 +586,20 @@ export default function HomePage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2 flex items-center justify-center gap-1 rounded-md bg-chip px-2 py-1 text-[11px] font-bold text-heading">
-                  <BookOpen className="h-3 w-3 text-accent" />
+                <div className="mt-2 flex items-center justify-center gap-1 rounded-md border border-emerald-100 bg-white px-2 py-1 text-[11px] font-bold text-[#052e16] shadow-sm dark:border-emerald-400/20 dark:bg-[#06160e] dark:text-white">
+                  <BookOpen className="h-3 w-3 shrink-0 text-icon" />
                   <span>Course Books</span>
                 </div>
               </motion.div>
 
               {/* Card 3: Exchange / Donate (Bottom, rotated -4deg) */}
               <motion.div
-                className="absolute -bottom-6 -left-3 sm:-bottom-8 sm:-left-6 z-20 w-40 sm:w-52 rounded-2xl border-2 border-card-border bg-card p-2 shadow-2xl backdrop-blur-md"
+                className="absolute -bottom-6 -left-3 sm:-bottom-8 sm:-left-6 z-20 w-40 sm:w-52 rounded-2xl border-2 border-white bg-white p-2 shadow-2xl dark:border-white/80 dark:bg-[#071b11]"
                 style={{ rotate: -4 }}
                 animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
                 transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 1.6 }}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-card/40">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-section-alt">
                   <Image
                     src="/images/exchange.jpg"
                     alt="Handing over a pre-loved book to another student"
@@ -609,28 +608,28 @@ export default function HomePage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-2 flex items-center justify-center gap-1 rounded-md bg-chip px-2 py-1 text-[11px] font-bold text-heading">
-                  <ArrowLeftRight className="h-3 w-3 text-accent" />
+                <div className="mt-2 flex items-center justify-center gap-1 rounded-md border border-emerald-100 bg-white px-2 py-1 text-[11px] font-bold text-[#052e16] shadow-sm dark:border-emerald-400/20 dark:bg-[#06160e] dark:text-white">
+                  <ArrowLeftRight className="h-3 w-3 shrink-0 text-icon" />
                   <span>Exchange / Donate</span>
                 </div>
               </motion.div>
 
               {/* Subtle Decorative sparkles and leaf strokes */}
-              <div className="pointer-events-none absolute -top-8 right-6 text-accent/40">
+              <div className="pointer-events-none absolute -top-8 right-6 text-icon/40">
                 <Sparkles className="h-8 w-8" />
               </div>
-              <div className="pointer-events-none absolute bottom-4 -right-4 text-accent/30">
+              <div className="pointer-events-none absolute bottom-4 -right-4 text-icon/30">
                 <Leaf className="h-10 w-10 rotate-12" />
               </div>
             </div>
           </div>
 
           {/* Glassmorphism Benefits Bar */}
-          <div className="mt-16 sm:mt-20 rounded-3xl border border-card-border bg-card p-6 shadow-2xl backdrop-blur-xl">
+          <div className="mt-16 sm:mt-20 rounded-3xl border border-card-border bg-card p-6 shadow-card dark:backdrop-blur-xl">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-card-border">
               {/* Item 1: Save Money */}
               <div className="flex items-center gap-4 lg:px-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/20 text-accent ring-1 ring-card-border">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-icon-bg text-icon ring-1 ring-card-border">
                   <Wallet className="h-6 w-6" />
                 </span>
                 <div>
@@ -643,7 +642,7 @@ export default function HomePage() {
 
               {/* Item 2: Promote Reuse */}
               <div className="flex items-center gap-4 lg:px-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/20 text-accent ring-1 ring-card-border">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-icon-bg text-icon ring-1 ring-card-border">
                   <RefreshCw className="h-6 w-6" />
                 </span>
                 <div>
@@ -656,7 +655,7 @@ export default function HomePage() {
 
               {/* Item 3: Student Community */}
               <div className="flex items-center gap-4 lg:px-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/20 text-accent ring-1 ring-card-border">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-icon-bg text-icon ring-1 ring-card-border">
                   <Users className="h-6 w-6" />
                 </span>
                 <div>
@@ -669,7 +668,7 @@ export default function HomePage() {
 
               {/* Item 4: Academic Support */}
               <div className="flex items-center gap-4 lg:px-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/20 text-accent ring-1 ring-card-border">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-icon-bg text-icon ring-1 ring-card-border">
                   <GraduationCap className="h-6 w-6" />
                 </span>
                 <div>
@@ -684,7 +683,7 @@ export default function HomePage() {
         </div>
       </MotionSection>
 
-      <MotionSection aria-label="Live CampusBook community statistics" className="border-b border-card-border bg-transparent">
+      <MotionSection aria-label="Live CampusBook community statistics" className="border-y border-card-border bg-section-alt">
         <h2 className="mx-auto max-w-7xl px-4 pt-5 text-sm font-bold text-heading sm:px-6 lg:px-8">
           A campus community growing together
         </h2>
@@ -697,7 +696,7 @@ export default function HomePage() {
             { label: 'CO₂ saved', value: stats ? `${stats.co2SavedKg.toFixed(1)} kg` : undefined, icon: Leaf },
           ].map(({ label, value, icon: Icon }) => (
             <div key={label} className="flex items-center gap-3 px-4 py-5 sm:justify-center sm:px-6 lg:py-7">
-              <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-accent/20 text-accent sm:flex">
+              <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-icon-bg text-icon sm:flex">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -712,7 +711,7 @@ export default function HomePage() {
           ))}
         </div>
         {statsError && (
-          <p role="status" className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 px-4 pb-3 text-xs text-rose-300 sm:px-6 lg:px-8">
+          <p role="status" className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 px-4 pb-3 text-xs text-rose-600 dark:text-rose-300 sm:px-6 lg:px-8">
             <span>{statsError} Showing neutral placeholders until live counts are available.</span>
             <a href="/" className="font-bold underline underline-offset-2">Retry</a>
           </p>
@@ -721,7 +720,7 @@ export default function HomePage() {
 
       <MotionSection className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent">A better way to find your books</p>
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-label">A better way to find your books</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">How CampusBook works</h2>
           <p className="mt-3 text-sm leading-6 text-text">A simple, local loop that keeps useful course books moving between students.</p>
         </div>
@@ -732,8 +731,8 @@ export default function HomePage() {
             { icon: MessageCircle, title: 'Connect and chat', text: 'Message students to ask questions and agree on the details.' },
             { icon: MapPin, title: 'Meet on campus', text: 'Arrange a convenient handover at a familiar campus spot.' },
           ].map(({ icon: Icon, title, text }, index) => (
-            <article key={title} className="relative rounded-2xl border border-card-border bg-card p-5 shadow-sm backdrop-blur-md">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/20 text-accent"><Icon className="h-5 w-5" /></span>
+            <article key={title} className="relative rounded-2xl border border-card-border bg-card p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:border-label hover:shadow-card-glow dark:backdrop-blur-md">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-icon-bg text-icon"><Icon className="h-5 w-5" /></span>
               <span className="absolute right-5 top-5 text-3xl font-black text-card-border">0{index + 1}</span>
               <h3 className="mt-5 text-base font-bold text-heading">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-text">{text}</p>
@@ -742,14 +741,14 @@ export default function HomePage() {
         </div>
       </MotionSection>
 
-      <MotionSection className="border-y border-card-border bg-transparent">
+      <MotionSection className="border-y border-card-border bg-section-alt">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent">Browse by subject</p>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-label">Browse by subject</p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-heading">Explore categories</h2>
             </div>
-            <Link href="/explore" className="inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline">
+            <Link href="/explore" className="inline-flex items-center gap-1 text-sm font-bold text-label hover:underline">
               Browse all books <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -765,13 +764,13 @@ export default function HomePage() {
                 <Link
                   key={category._id}
                   href={`/explore?category=${encodeURIComponent(category._id)}`}
-                  className="group flex items-center justify-between gap-2 rounded-2xl border border-card-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-accent sm:p-5"
+                  className="group flex items-center justify-between gap-2 rounded-2xl border border-card-border bg-card p-4 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-label hover:shadow-card-glow dark:backdrop-blur-md sm:p-5"
                 >
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold text-heading group-hover:text-accent">{category.name}</span>
+                    <span className="block truncate text-sm font-bold text-heading group-hover:text-label">{category.name}</span>
                     <span className="mt-1 block text-xs text-muted">{categoryCountById.get(category._id) ?? 0} books</span>
                   </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/20 text-accent transition group-hover:bg-accent group-hover:text-btn-primary-text">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-icon-bg text-icon transition group-hover:bg-btn-primary group-hover:text-btn-primary-text">
                     <BookOpen className="h-4 w-4" />
                   </span>
                 </Link>
@@ -780,7 +779,7 @@ export default function HomePage() {
           ) : (
             <div className="rounded-2xl border border-card-border bg-card p-8 text-center text-sm text-muted">
               <p>Categories will appear here as they become available.</p>
-              <a href="/" className="mt-3 inline-block font-bold text-accent underline underline-offset-2">Refresh categories</a>
+              <a href="/" className="mt-3 inline-block font-bold text-label underline underline-offset-2">Refresh categories</a>
             </div>
           )}
         </div>
@@ -789,11 +788,11 @@ export default function HomePage() {
       <MotionSection className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent">Popular on campus</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-label">Popular on campus</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-heading">Featured and trending books</h2>
             <p className="mt-2 text-sm text-text">Real listings students are browsing right now.</p>
           </div>
-          <Link href="/explore" className="inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline">
+          <Link href="/explore" className="inline-flex items-center gap-1 text-sm font-bold text-label hover:underline">
             See all listings <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -808,15 +807,15 @@ export default function HomePage() {
         ) : (
           <div className="rounded-2xl border border-card-border bg-card p-8 text-center text-sm text-muted">
             <p>There are no trending listings yet. Browse all books or check back soon.</p>
-            <a href="/" className="mt-3 inline-block font-bold text-accent underline underline-offset-2">Refresh listings</a>
+            <a href="/" className="mt-3 inline-block font-bold text-label underline underline-offset-2">Refresh listings</a>
           </div>
         )}
       </MotionSection>
 
-      <MotionSection className="border-y border-card-border bg-transparent">
+      <MotionSection className="border-y border-card-border bg-section-alt">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent">Give books another chapter</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-label">Give books another chapter</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">Exchange or pass one on for free</h2>
             <p className="mt-4 max-w-xl text-sm leading-6 text-text">Find a different book through a trade, or help another student by donating a title you’ve finished.</p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -843,7 +842,7 @@ export default function HomePage() {
               {!exchangeBooks.length && !donationBooks.length && (
                 <p className="col-span-2 rounded-2xl border border-card-border bg-card p-8 text-center text-sm text-muted">
                   No exchange or donation listings are available right now.{' '}
-                  <a href="/" className="font-bold text-accent underline underline-offset-2">Refresh listings</a>
+                  <a href="/" className="font-bold text-label underline underline-offset-2">Refresh listings</a>
                 </p>
               )}
             </div>
@@ -853,13 +852,13 @@ export default function HomePage() {
 
       <MotionSection className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent">Built for student book sharing</p>
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-label">Built for student book sharing</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">Smarter tools for every chapter</h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {smartFeatures.map(({ icon: Icon, title, description, href }) => (
-            <Link key={title} href={href} className="group rounded-2xl border border-card-border bg-card p-5 transition hover:border-accent hover:shadow-md">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/20 text-accent group-hover:bg-accent group-hover:text-btn-primary-text">
+            <Link key={title} href={href} className="group rounded-2xl border border-card-border bg-card p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:border-label hover:shadow-card-glow dark:backdrop-blur-md">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-icon-bg text-icon transition group-hover:bg-btn-primary group-hover:text-btn-primary-text">
                 <Icon className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-bold text-heading">{title}</h3>
@@ -869,22 +868,22 @@ export default function HomePage() {
         </div>
       </MotionSection>
 
-      <MotionSection className="border-y border-card-border bg-transparent">
+      <MotionSection className="border-y border-card-border bg-section-alt">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mx-auto mb-9 max-w-2xl text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent">Student stories</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-label">Student stories</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-heading">A community built around sharing</h2>
             <p className="mt-2 text-xs text-muted">Sample testimonials for demonstration; not verified user reviews.</p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {sampleTestimonials.map((testimonial) => (
-              <figure key={testimonial.attribution} className="rounded-2xl border border-card-border bg-card p-6 shadow-sm backdrop-blur-md">
-                <div className="flex gap-1 text-amber-400" aria-label="Sample five-star rating">
+              <figure key={testimonial.attribution} className="rounded-2xl border border-card-border bg-card p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-label hover:shadow-card-glow dark:backdrop-blur-md">
+                <div className="flex gap-1 text-amber-500 dark:text-amber-400" aria-label="Sample five-star rating">
                   {Array.from({ length: 5 }, (_, index) => <span key={index} aria-hidden="true">★</span>)}
                 </div>
                 <blockquote className="mt-4 text-sm leading-6 text-text">“{testimonial.quote}”</blockquote>
-                <figcaption className="mt-5 flex items-center gap-2 text-xs font-bold text-accent">
-                  <CheckCircle2 className="h-4 w-4" /> {testimonial.attribution}
+                <figcaption className="mt-5 flex items-center gap-2 text-xs font-bold text-label">
+                  <CheckCircle2 className="h-4 w-4 text-icon" /> {testimonial.attribution}
                 </figcaption>
               </figure>
             ))}
@@ -893,17 +892,17 @@ export default function HomePage() {
       </MotionSection>
 
       <MotionSection className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-[2rem] border border-card-border bg-card p-7 text-heading shadow-xl backdrop-blur-xl sm:p-10 md:flex-row md:items-center">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-[2rem] border border-emerald-500/30 bg-gradient-to-br from-[#059669] to-[#047857] p-7 text-white shadow-xl dark:from-[#064e3b] dark:to-[#022c22] sm:p-10 md:flex-row md:items-center">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Your campus book community</p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">Ready to find your next read?</h2>
-            <p className="mt-3 text-sm leading-6 text-text">Explore student listings or give a book a new home on campus.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-100">Your campus book community</p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Ready to find your next read?</h2>
+            <p className="mt-3 text-sm leading-6 text-emerald-50/90">Explore student listings or give a book a new home on campus.</p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Link href="/explore" className="inline-flex items-center justify-center gap-2 rounded-xl bg-btn-primary px-5 py-3 text-sm font-bold text-btn-primary-text shadow-sm hover:opacity-90">
+            <Link href="/explore" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#052e16] shadow-sm transition hover:bg-emerald-50">
               Explore Books <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href={isAuthenticated ? '/sell' : '/login?redirect=%2Fsell'} className="inline-flex items-center justify-center gap-2 rounded-xl border border-card-border/60 bg-btn-secondary px-5 py-3 text-sm font-bold text-btn-secondary-text shadow-sm hover:opacity-90">
+            <Link href={isAuthenticated ? '/sell' : '/login?redirect=%2Fsell'} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-white/20">
               Sell a Book <BookOpen className="h-4 w-4" />
             </Link>
           </div>

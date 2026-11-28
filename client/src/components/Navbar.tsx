@@ -228,7 +228,7 @@ function NavbarInner() {
     'relative flex h-9 w-9 items-center justify-center rounded-full text-heading/85 hover:bg-card hover:text-heading transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent border border-transparent hover:border-card-border';
 
   return (
-    <header className="sticky top-0 z-[100] w-full border-b border-card-border bg-card/80 backdrop-blur-xl transition-colors duration-200">
+    <header className="sticky top-0 z-[100] w-full border-b border-card-border bg-white/90 dark:bg-[#03110a]/85 backdrop-blur-xl transition-colors duration-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo */}
@@ -404,7 +404,7 @@ function NavbarInner() {
             ) : (
               <Link
                 href="/login"
-                className="ml-1 inline-flex h-8 items-center rounded-full bg-accent/20 border border-card-border px-3.5 text-xs font-bold text-heading hover:bg-accent hover:text-btn-primary-text transition"
+                className="ml-1 inline-flex h-8 items-center rounded-full bg-icon-bg border border-card-border px-3.5 text-xs font-bold text-heading hover:bg-btn-primary hover:text-btn-primary-text transition"
               >
                 Sign In
               </Link>
